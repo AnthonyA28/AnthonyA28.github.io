@@ -509,7 +509,7 @@ title: Epoch Atlas
         </div>
         <div class="tool-stack">
           <button class="labels-button" id="toggleLabels" type="button" aria-label="Toggle territory labels" aria-pressed="true" title="Toggle labels">Aa</button>
-          <button class="labels-button" id="toggleColors" type="button" aria-label="Color by authority" title="Change color grouping">&#9673;</button>
+          <button class="labels-button" id="toggleColors" type="button" aria-label="Group colors by authority" aria-pressed="false" title="Colors by country">&#9673;</button>
           <button class="labels-button" id="toggleWars" type="button" aria-label="Conflict maps" aria-controls="warPanel" aria-expanded="false" title="Conflict maps">Wars</button>
         </div>
       </div>
@@ -647,7 +647,7 @@ title: Epoch Atlas
     </section>
     <section class="dialog-section">
       <h3>Reading the map</h3>
-      <p>Colors group either related authorities or individual territories. Dashed and softened outlines represent lower values in the source&rsquo;s <code>BORDERPRECISION</code> field. Pan with a mouse or one finger; zoom with the wheel, pinch gesture, or map buttons.</p>
+      <p>Each country keeps its color as borders change. Common names and historical names for the same country share a color. The color button switches to coloring by governing authority. Dashed and softened outlines represent lower values in the source&rsquo;s <code>BORDERPRECISION</code> field. Pan with a mouse or one finger; zoom with the wheel, pinch gesture, or map buttons.</p>
     </section>
   </div>
 </dialog>
@@ -665,6 +665,171 @@ title: Epoch Atlas
 
   const DATA_REVISION = '62d8f1a03a71f2d3ff17f2d166f7553f256bce68';
   const LOCAL_DATA_ROOT = '/assets/epoch-atlas';
+  // Match names used by the three datasets explicitly. Keep overlapping states
+  // such as East and West Germany and North and South Korea distinct.
+  const COUNTRY_COLOR_ALIASES = new Map(Object.entries({
+    'Afghanistan': ['Emirate of Afghanistan', 'Kingdom of Afghanistan', 'Republic of Afghanistan'],
+    'Albania': ['People’s Socialist Republic of Albania', 'Republic of Albania'],
+    'Algeria': ['Algeria (France)', 'People’s Democratic Republic of Algeria'],
+    'Angola': ['Angola (Portugal)', 'People’s Republic of Angola'],
+    'Andorra': ['Principality of Andorra'],
+    'Argentina': ['Argentine Republic'],
+    'Armenia': ['Republic of Armenia'],
+    'Australia': ['Commonwealth of Australia'],
+    'Austria': ['Austrian Empire', 'Habsburg Austria', 'Republic of Austria', 'Second Republic of Austria'],
+    'Austria-Hungary': ['Austria Hungary', 'Austro-Hungarian Empire'],
+    'Azerbaijan': ['Azerbaijan Democratic Republic', 'Republic of Azerbaijan'],
+    'Bahamas': ['The Bahamas', 'Commonwealth of The Bahamas'],
+    'Bahrain': ['Kingdom of Bahrain'],
+    'Bangladesh': ['People’s Republic of Bangladesh'],
+    'Belarus': ['Republic of Belarus'],
+    'Belgium': ['Kingdom of Belgium'],
+    'Benin': ['Dahomey', 'Republic of Benin'],
+    'Bhutan': ['Kingdom of Bhutan'],
+    'Bolivia': ['Plurinational State of Bolivia'],
+    'Botswana': ['Republic of Botswana'],
+    'Brazil': ['Brazilian Republic', 'Federated Republic of Brazil', 'Kingdom of Brazil', 'Portuguese Brazil',
+      'Republic of Brazil', 'Unitary State of Brazil', 'Vice-Royalty of Brazil', 'Viceroyalty of Brazil'],
+    'Brunei': ['Sultanate of Brunei'],
+    'Bulgaria': ['Kingdom of Bulgaria', 'People’s Republic of Bulgaria', 'Principality of Bulgaria', 'Republic of Bulgaria'],
+    'Burkina Faso': ['Upper Volta'],
+    'Burundi': ['Republic of Burundi'],
+    'Cabo Verde': ['Cape Verde', 'Republic of Cabo Verde'],
+    'Cambodia': ['Kingdom of Cambodia', 'People’s Republic of Kampuchea'],
+    'Cameroon': ['Republic of Cameroon'],
+    'Chad': ['Republic of Chad'],
+    'Chile': ['Republic of Chile'],
+    'China': ['Empire of China', 'Ming Chinese Empire', 'Ming Empire', 'People’s Republic of China',
+      'Qing Dynasty', 'Qing Empire', 'Republic of China'],
+    'Colombia': ['Republic of Colombia'],
+    'Congo-Kinshasa': ['Belgian Congo', 'Democratic Republic of the Congo', 'Zaire', 'Zaire (Belgium)'],
+    'Congo-Brazzaville': ['Congo (France)', 'Republic of the Congo'],
+    'Costa Rica': ['Republic of Costa Rica'],
+    'Côte d’Ivoire': ['Ivory Coast', 'Republic of Côte d’Ivoire'],
+    'Croatia': ['Republic of Croatia'],
+    'Cuba': ['Communist Cuba', 'Cuba (Spain)', 'Republic of Cuba'],
+    'Cyprus': ['Republic of Cyprus'],
+    'Czechia': ['Czech Republic'],
+    'Denmark-Norway': ['Denmark–Norway'],
+    'Djibouti': ['French Somaliland', 'Republic of Djibouti'],
+    'Dominica': ['Commonwealth of Dominica'],
+    'Ecuador': ['Republic of Ecuador'],
+    'Egypt': ['Arab Republic of Egypt', 'Kingdom of Egypt', 'Republic of Egypt'],
+    'El Salvador': ['Republic of El Salvador'],
+    'Eritrea': ['Eritrea (Italy)', 'State of Eritrea'],
+    'Estonia': ['Republic of Estonia'],
+    'Eswatini': ['Swaziland'],
+    'Ethiopia': ['Abyssinia', 'Ethiopia (Italy)', 'Ethiopian Empire'],
+    'Fiji': ['Republic of Fiji'],
+    'Finland': ['Republic of Finland'],
+    'France': ['Free French', 'French Third Republic', 'French Fourth Republic', 'French Fifth Republic',
+      'Kingdom of France', 'Vichy France'],
+    'French Indochina': ['French Indo-China'],
+    'Gambia': ['The Gambia', 'Gambia, The', 'Republic of The Gambia'],
+    'Germany': ['East Prussia', 'Federal Republic of Germany', 'Federated Republic of Germany', 'German Empire', 'German Reich',
+      'Germany (France)', 'Germany (Soviet)', 'Germany (UK)', 'Germany (USA)', 'Nazi Germany', 'Weimar Republic', 'West Germany'],
+    'East Germany': ['German Democratic Republic'],
+    'Ghana': ['British Gold Coast', 'Gold Coast'],
+    'Greece': ['Greek junta', 'Hellenic Republic', 'Kingdom of Greece', 'Second Hellenic Republic', 'Third Hellenic Republic'],
+    'Guinea-Bissau': ['Guinea-Bissau (Portugal)', 'Portuguese Guinea', 'Republic of Guinea-Bissau'],
+    'Haiti': ['Republic of Haiti'],
+    'Hungary': ['Hungarian People’s Republic', 'Imperial Hungary', 'Kingdom of Hungary'],
+    'Iceland': ['Kingdom of Iceland', 'Republic of Iceland'],
+    'India': ['British Raj', 'Republic of India'],
+    'Indonesia': ['Dutch East Indies', 'Netherlands Indies', 'Republic of Indonesia'],
+    'Iran': ['Islamic Republic of Iran', 'Pahlavi Dynasty', 'Persia', 'Qajar Dynasty'],
+    'Iraq': ['Iraqi Republic', 'Kingdom of Iraq', 'Republic of Iraq'],
+    'Ireland': ['Éire', 'Irish Free State', 'Kingdom of Ireland'],
+    'Israel': ['State of Israel'],
+    'Italy': ['Kingdom of Italy', 'Kingfom of Italy', 'Republic of Italy'],
+    'Japan': ['Empire of Japan', 'Imperial Japan', 'Imperial Japan (Fujiwara)', 'Japan (USA)', 'Japan (Warring States)', 'Shogun Japan (Kamakura)'],
+    'Jordan': ['Kingdom of Jordan', 'Transjordan'],
+    'Kenya': ['Republic of Kenya'],
+    'Korea': ['Korean Empire', 'Korea (USA)', 'Korea (USSR)'],
+    'North Korea': ['Democratic People’s Republic of Korea', 'Korea, Democratic People’s Republic of'],
+    'South Korea': ['Korea, Republic of', 'Republic of Korea'],
+    'Kuwait': ['Emirate of Kuwait', 'State of Kuwait'],
+    'Laos': ['Communist Laos', 'Kingdom of Laos'],
+    'Latvia': ['Republic of Latvia'],
+    'Liberia': ['Republic of Liberia'],
+    'Libya': ['Great Socialist People’s Libyan Arab Jamahiriya', 'Kingdom of Libya', 'Libya (IT)', 'Libyan Arab Republic', 'State of Libya'],
+    'Lithuania': ['Republic of Lithuania'],
+    'Madagascar': ['Madagascar (France)'],
+    'Mali': ['Republic of Mali'],
+    'Mexico': ['United Mexican States'],
+    'Micronesia': ['Federated States of Micronesia'],
+    'Moldova': ['Republic of Moldova'],
+    'Monaco': ['Kingdom of Monaco', 'Principality of Monaco'],
+    'Mongolia': ['Great Mongol State', 'Mongolian People’s Republic'],
+    'Montenegro': ['Kingdom of Montenegro', 'Principality of Montenegro'],
+    'Morocco': ['Morocco (France)'],
+    'Mozambique': ['Mozambique (Portugal)', 'Portuguese East Africa'],
+    'Myanmar': ['Burma', 'Union of Myanmar'],
+    'Nepal': ['Kingdom of Nepal'],
+    'Netherlands': ['Dutch Republic', 'Kingdom of the Netherlands'],
+    'Nicaragua': ['Republic of Nicaragua'],
+    'Niger': ['Republic of the Niger'],
+    'Nigeria': ['Federal Republic of Nigeria'],
+    'North Macedonia': ['Former Yugoslav Republic of Macedonia'],
+    'Norway': ['Kingdom of Norway'],
+    'Oman': ['Imamate of Oman', 'Muscat and Oman', 'Oman (British Raj)', 'Sultanate of Muscat and Oman', 'Sultanate of Oman'],
+    'Pakistan': ['Islamic Republic of Pakistan'],
+    'Panama': ['Republic of Panama'],
+    'Papua New Guinea': ['Territory of Papua and New Guinea'],
+    'Peru': ['Republic of Peru'],
+    'Philippines': ['Republic of the Philippines'],
+    'Poland': ['Republic of Poland', 'Second Polish Republic'],
+    'Polish–Lithuanian Commonwealth': ['Poland-Lithuania', 'Poland-Llituania'],
+    'Portugal': ['Estado Novo', 'Kingdom of Portugal', 'Portuguese Republic'],
+    'Puerto Rico': ['Porto Rico'],
+    'Qatar': ['Qatar Dynasty', 'State of Qatar'],
+    'Romania': ['Kingdom of Romania', 'Socialist Republic of Romania'],
+    'Russia': ['Russian Empire', 'Russian Federation', 'Russian Republic'],
+    'Rwanda': ['Republic of Rwanda'],
+    'Saint Kitts and Nevis': ['Saint Kitts'],
+    'Saint Vincent and the Grenadines': ['Saint Vincent'],
+    'Saudi Arabia': ['Kingdom of Saudi Arabia', 'Third Saudi State'],
+    'Senegal': ['Republic of Senegal'],
+    'Serbia': ['Kingdom of Serbia', 'Republic of Serbia'],
+    'Singapore': ['Republic of Singapore'],
+    'Slovenia': ['Republic of Slovenia'],
+    'Somalia': ['Federal Republic of Somalia'],
+    'South Africa': ['Union of South Africa'],
+    'Spain': ['Francoist Spain', 'Kingdom of Spain', 'Second Spanish Republic', 'Spanish Habsburg'],
+    'Sri Lanka': ['Ceylon', 'Ceylon (Dutch)'],
+    'Sudan': ['Anglo-Egyption Sudan', 'Anglo-Egyptian Sudan', 'Republic of Sudan'],
+    'Suriname': ['Dutch Guiana', 'Guyana (Netherlands)', 'Republic of Suriname'],
+    'Sweden': ['Kingdom of Sweden'],
+    'Sweden–Norway': ['United Kingdoms of Sweden and Norway'],
+    'Switzerland': ['Swiss Confederation'],
+    'Syria': ['Republic of Syria', 'Second Syrian Republic', 'Syria (France)', 'Syrian Arab Republic'],
+    'Taiwan': ['Republic of China (Taiwan)'],
+    'Tajikistan': ['Republic of Tajikistan'],
+    'Tanzania': ['Tanzania, United Republic of', 'United Republic of Tanzania'],
+    'Thailand': ['Kingdom of Thailand', 'Rattanakosin Kingdom', 'Siam'],
+    'Timor-Leste': ['East Timor'],
+    'Trinidad and Tobago': ['Republic of Trinidad and Tobago'],
+    'Tunisia': ['Republic of Tunisia'],
+    'Turkey': ['Republic of Turkey', 'Türkiye'],
+    'Uganda': ['Republic of Uganda'],
+    'Ukraine': ['Ukrainian People’s Republic'],
+    'United Arab Emirates': ['Trucial Oman', 'Trucial States'],
+    'United Kingdom': ['British Empire', 'British Colonial Empire', 'Great Britain', 'UK',
+      'United Kingdom of Great Britain and Ireland', 'United Kingdom of Great Britain and Northern Ireland'],
+    'United States': ['USA', 'U.S.A.', 'United States of America'],
+    'Uruguay': ['Oriental Republic of Uruguay'],
+    'USSR': ['Soviet Union', 'Union of Soviet Socialist Republics', 'U.S.S.R.'],
+    'Uzbekistan': ['Republic of Uzbekistan'],
+    'Vietnam': ['Viet Nam', 'Socialist Republic of Vietnam'],
+    'North Vietnam': ['Democratic Republic of Vietnam'],
+    'South Vietnam': ['Republic of Vietnam'],
+    'Yemen': ['Kingdom of Yemen', 'Republic of Yemen', 'Yemen Arab Republic'],
+    'South Yemen': ['People’s Democratic Republic of Yemen'],
+    'Yugoslavia': ['Kingdom of Yugoslavia', 'Socialist Federal Republic of Yugoslavia'],
+    'Zambia': ['Northern Rhodesia'],
+    'Zimbabwe': ['Rhodesia', 'Southern Rhodesia', 'Republic of Zimbabwe', 'Zimbabwe Rhodesia']
+  }).flatMap(([country, aliases]) =>
+    [country, ...aliases].map(name => [normalizeColorName(name), country])));
   const MODERN_REFERENCE_YEAR = 2026;
   const WAR_COLORS = { border: '#f9f4da', red: '#ff746f', orange: '#ffac66', violet: '#c5a2ff', blue: '#8acfff', green: '#8ee5b2' };
   const DATA_SOURCES = [
@@ -738,7 +903,7 @@ title: Epoch Atlas
     selected: null,
     hovered: null,
     labels: true,
-    colorMode: 'authority',
+    colorMode: 'country',
     theme: 'night',
     playing: false,
     loading: false,
@@ -863,11 +1028,25 @@ title: Epoch Atlas
     return Math.abs(hash >>> 0);
   }
 
+  function normalizeColorName(name) {
+    return name.normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .replace(/[’‘']/g, '')
+      .replace(/[^a-z0-9]+/gi, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function countryColorKey(name) {
+    const normalized = normalizeColorName(name);
+    return COUNTRY_COLOR_ALIASES.get(normalized) || normalized || name.toLowerCase();
+  }
+
   function featureColor(feature) {
     const theme = currentTheme();
     if (feature.unnamed) return theme.unnamed;
-    const key = state.colorMode === 'authority' ? (feature.authority || feature.part || feature.name) : feature.name;
-    return theme.palette[hashNumber(key) % theme.palette.length];
+    const slot = state.colorMode === 'authority' ? feature.authorityColorSlot : feature.countryColorSlot;
+    return theme.palette[slot % theme.palette.length];
   }
 
   function rawProject(longitude, latitude) {
@@ -927,7 +1106,7 @@ title: Epoch Atlas
     };
   }
 
-  function normalizeCollection(collection) {
+  function normalizeCollection(collection, year) {
     const rawFeatures = Array.isArray(collection?.features) ? collection.features : [];
     return rawFeatures.map((feature, index) => {
       const properties = feature.properties || {};
@@ -937,6 +1116,14 @@ title: Epoch Atlas
       const abbreviation = String(properties.ABBREVN ?? properties.abbreviation ?? '').trim();
       const name = suppliedName || abbreviation || authority || part || 'Unlabeled area';
       const unnamed = !suppliedName && !abbreviation && !authority && !part;
+      // Resolve ambiguous names using the dated source record.
+      let countryKey = countryColorKey(name);
+      if (countryKey === 'China' && normalizeColorName(name) === 'republic of china' && properties.startYear >= 1950) {
+        countryKey = 'Taiwan';
+      }
+      if (countryKey === 'congo' && year >= 1880) countryKey = 'Congo-Brazzaville';
+      const governingName = authority || part || name;
+      const authorityKey = governingName === name ? countryKey : countryColorKey(governingName);
       const precision = Number(properties.BORDERPRECISION ?? properties.borderprecision ?? 0);
       const metrics = calculateFeatureMetrics(feature.geometry);
       return {
@@ -944,6 +1131,8 @@ title: Epoch Atlas
         name,
         authority: authority && authority !== name ? authority : '',
         part: part && part !== name ? part : '',
+        countryColorSlot: hashNumber(countryKey),
+        authorityColorSlot: hashNumber(authorityKey),
         unnamed,
         precision,
         geometry: feature.geometry,
@@ -1195,7 +1384,7 @@ title: Epoch Atlas
           } else {
             collection = await fetchJson(url);
           }
-          const features = normalizeCollection(collection);
+          const features = normalizeCollection(collection, entry.year);
           if (!features.length) throw new Error('Snapshot had no polygon features');
           state.source = source;
           cacheSnapshot(key, features);
@@ -1370,7 +1559,6 @@ title: Epoch Atlas
       const color = featureColor(feature);
       const confidence = confidenceFor(feature.precision);
       ctx.save();
-      ctx.globalAlpha = confidence.value === 1 ? .68 : confidence.value === 2 ? .82 : .9;
       ctx.fillStyle = color;
       ctx.fill(path, 'evenodd');
       ctx.globalAlpha = confidence.value === 1 ? .45 : confidence.value === 2 ? .7 : .92;
@@ -2029,10 +2217,11 @@ title: Epoch Atlas
     requestDraw();
   });
   $('#toggleColors').addEventListener('click', event => {
-    state.colorMode = state.colorMode === 'authority' ? 'territory' : 'authority';
-    event.currentTarget.setAttribute('aria-label', state.colorMode === 'authority' ? 'Color by authority' : 'Color by territory');
-    event.currentTarget.title = state.colorMode === 'authority' ? 'Colors grouped by authority' : 'Colors assigned per territory';
-    showToast(state.colorMode === 'authority' ? 'Colors now group shared authorities' : 'Each territory now has its own color');
+    const groupByAuthority = state.colorMode === 'country';
+    state.colorMode = groupByAuthority ? 'authority' : 'country';
+    event.currentTarget.setAttribute('aria-pressed', String(groupByAuthority));
+    event.currentTarget.title = groupByAuthority ? 'Colors by authority' : 'Colors by country';
+    showToast(groupByAuthority ? 'Colors grouped by authority' : 'Colors follow countries across years');
     updateInspector();
     updateSearch();
     requestDraw();
