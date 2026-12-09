@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[125.04,38.0],[128.58,38.0]]},"properties":{"name":"Prewar division at the 38th parallel","layer":"border","tone":"blue"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[126.65,37.8],[126.76,37.97],[126.89,37.97],[127.08,38.25],[127.25,38.3],[127.7,38.34],[127.98,38.32],[128.14,38.46],[128.34,38.56],[128.37,38.61]]},"properties":{"name":"Military Demarcation Line (schematic)","layer":"transfer","tone":"green"}}
+]}

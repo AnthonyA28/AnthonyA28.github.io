@@ -1,0 +1,154 @@
+{
+  "groups": [
+    {
+      "title": "Russo-Japanese War",
+      "scenes": [
+        {
+          "id": "sakhalin-1905", "date": "5 September 1905", "year": 1905, "title": "Treaty of Portsmouth",
+          "bounds": [138, 44, 146, 54], "file": "sakhalin-1905.geojson",
+          "summary": "Russia ceded southern Sakhalin to Japan. The shaded area uses the 50th parallel and a modern coastline as an approximation.",
+          "sources": [
+            {"label": "Treaty of Portsmouth, Article IX", "url": "https://history.state.gov/historicaldocuments/frus1905/d915"},
+            {"label": "Historic Sakhalin map", "url": "https://www.loc.gov/resource/gdc.2018694075/"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "World War I",
+      "scenes": [
+        {
+          "id": "europe-1914", "date": "1914", "year": 1914, "title": "Central Europe before WWI",
+          "bounds": [9, 45, 32, 58],
+          "summary": "The German, Austro-Hungarian and Russian empires divided the Polish lands before the war.",
+          "sources": [{"label": "West Point prewar map", "url": "https://dhc.westpoint.edu/atlases/#world-war-i"}]
+        },
+        {
+          "id": "brest-1918", "date": "March 1918", "year": 1918, "title": "Brest-Litovsk and the Eastern Front",
+          "bounds": [16, 43, 42, 61], "file": "brest-litovsk-1918.geojson",
+          "summary": "Compare the December 1917 armistice line with a selected stretch of the occupation limit shown on West Point's Brest-Litovsk campaign map. The chart and the treaty describe different features. The traced lines are approximate.",
+          "sources": [
+            {"label": "West Point chart 41", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne41.jpg"},
+            {"label": "Treaty text", "url": "https://avalon.law.yale.edu/20th_century/bl34.asp"}
+          ]
+        },
+        {
+          "id": "western-front-1918", "date": "11 November 1918", "year": 1918, "title": "Western Front armistice",
+          "bounds": [0, 46, 9, 53], "file": "western-front-1918.geojson",
+          "summary": "An approximate trace of the 11 November front line from the Dutch frontier to Lorraine.",
+          "sources": [
+            {"label": "West Point chart 23", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/WWOne23-01.jpg"},
+            {"label": "Library of Congress armistice maps", "url": "https://blogs.loc.gov/maps/2018/11/mapping-armistice-day-11-november-1918/"}
+          ]
+        },
+        {
+          "id": "poland-1923", "date": "1923", "year": 1923, "title": "Poland after the WWI settlements",
+          "bounds": [12, 45, 34, 57], "file": "poland-after-ww1.geojson",
+          "summary": "The shaded areas compare the reconstructed Second Polish Republic in 1923 with the three empires that held those lands in 1914. The areas summarize several settlements at different dates.",
+          "sources": [
+            {"label": "Paris Peace Conference records", "url": "https://history.state.gov/historicaldocuments/frus1919Parisv13/toc"},
+            {"label": "West Point boundary realignments", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWOne51.jpg"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "World War II",
+      "scenes": [
+        {
+          "id": "poland-1939-prewar", "date": "31 August 1939", "year": 1939, "title": "Poland and Danzig on the eve of war",
+          "bounds": [12, 46, 34, 58], "file": "poland-prewar.geojson",
+          "summary": "Reference outlines show the Second Polish Republic and the Free City of Danzig just before Germany invaded Poland.",
+          "sources": [
+            {"label": "West Point pre-invasion map", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWIIEurope04.jpg"},
+            {"label": "OpenHistoricalMap Poland", "url": "https://www.openhistoricalmap.org/relation/2741574"}
+          ]
+        },
+        {
+          "id": "poland-1939-occupation", "date": "November 1939", "year": 1939, "title": "Partition and occupation of Poland",
+          "bounds": [12, 46, 34, 58], "file": "poland-1939-occupation.geojson",
+          "summary": "Within the prewar Polish outline, see areas annexed by Nazi Germany and the Soviet Union, the General Government, and the Vilnius region transferred to Lithuania. The underlying map provides 1939 context.",
+          "sources": [
+            {"label": "Occupation maps, Polish Institute of National Remembrance", "url": "https://eng.ipn.gov.pl/download/2/49758/WalczacaRzeczpospolitaEN.pdf#page=40"},
+            {"label": "September 1939 demarcation map", "url": "https://germanhistorydocs.org/en/nazi-germany-1933-1945/ghdi:image-2005"},
+            {"label": "OpenHistoricalMap General Government", "url": "https://www.openhistoricalmap.org/relation/2693083"}
+          ]
+        },
+        {
+          "id": "poland-1941", "date": "August 1941", "year": 1941, "title": "German occupation expands into Galicia",
+          "bounds": [12, 46, 34, 58], "file": "poland-1941-occupation.geojson",
+          "summary": "After Germany invaded the Soviet Union, the General Government expanded to include the District of Galicia. The overlay shows this administration within the prewar Polish border.",
+          "sources": [
+            {"label": "Polish Institute of National Remembrance", "url": "https://eng.ipn.gov.pl/download/2/49758/WalczacaRzeczpospolitaEN.pdf#page=41"},
+            {"label": "OpenHistoricalMap expanded General Government", "url": "https://www.openhistoricalmap.org/relation/2693084"}
+          ]
+        },
+        {
+          "id": "normandy-1944", "date": "12 June 1944", "year": 1944, "title": "Allied beachhead in Normandy",
+          "bounds": [-2.4, 48.6, 0.6, 50.1], "file": "normandy-1944.geojson",
+          "summary": "A simplified trace shows the inland limit of the Allied beachhead six days after D-Day.",
+          "sources": [
+            {"label": "West Point Normandy campaign map", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/01/WWIIEurope55.jpg"},
+            {"label": "Library of Congress daily situation maps", "url": "https://www.loc.gov/item/2006577707/"}
+          ]
+        },
+        {
+          "id": "poland-1945", "date": "1945 settlement", "year": 1945, "title": "Poland’s borders move west",
+          "bounds": [10, 46, 34, 58], "file": "poland-1945-transfers.geojson",
+          "summary": "Compare the prewar outline with the western and northern areas placed under Polish administration and the eastern lands incorporated into the Soviet Union. The mapped areas are approximate differences between source polygons.",
+          "sources": [
+            {"label": "Potsdam border proposal", "url": "https://history.state.gov/historicaldocuments/frus1945Berlinv02/d1152"},
+            {"label": "Polish postwar border map", "url": "https://www.gov.pl/attachment/60d594c1-3c19-47cd-a5b6-68005f0dd495#page=134"}
+          ]
+        },
+        {
+          "id": "japan-1952", "date": "28 April 1952", "year": 1952, "title": "Peace treaty with Japan takes effect",
+          "bounds": [119, 23, 151, 51],
+          "summary": "Compare the annual maps of the Japanese Empire during the war with Japan after the San Francisco peace treaty took effect. The treaty text distinguishes renounced claims from the administration of particular islands.",
+          "sources": [
+            {"label": "UN Treaty Series", "url": "https://treaties.un.org/pages/showDetails.aspx?objid=08000002801528c2"},
+            {"label": "Occupation map, Truman Library", "url": "https://www.trumanlibrary.gov/maps/m654-map-occupation-japan"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Korea and Vietnam",
+      "scenes": [
+        {
+          "id": "korea-before-war", "date": "June 1950", "year": 1950, "title": "Korea before the invasion",
+          "bounds": [123, 34, 132, 44], "file": "korea-1950-division.geojson",
+          "summary": "The 38th parallel was the prewar division. The annual background may use later reconstructed outlines.",
+          "sources": [{"label": "U.S. National Archives", "url": "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state"}]
+        },
+        {
+          "id": "korea-1950", "date": "5 December 1950", "year": 1950, "title": "Korean War northern front",
+          "bounds": [123, 34, 132, 44], "file": "korea-1950-front.geojson",
+          "summary": "An approximate trace of a selected UN line in northeastern Korea during the Chinese offensive.",
+          "sources": [{"label": "West Point Korean War chart 15", "url": "https://dhc.westpoint.edu/wp-content/uploads/sites/6/2025/04/Korea15-01.jpg"}]
+        },
+        {
+          "id": "korea-1953", "date": "27 July 1953", "year": 1953, "title": "Korean armistice",
+          "bounds": [124.5, 36.5, 129.8, 40], "file": "korea-1953-armistice.geojson",
+          "summary": "Compare the 38th parallel with a schematic Military Demarcation Line. The armistice established a demilitarized zone around the line.",
+          "sources": [{"label": "Original armistice map", "url": "https://docsteach.org/document/dmz-korean-armistice-agreement/"}]
+        },
+        {
+          "id": "vietnam-1954", "date": "20 July 1954", "year": 1954, "title": "Geneva demarcation in Vietnam",
+          "bounds": [102, 13, 111, 21], "file": "vietnam-1954-demarcation.geojson",
+          "summary": "A schematic line follows the provisional demarcation established by the Geneva agreement, near the 17th parallel.",
+          "sources": [
+            {"label": "Demarcation map, Library of Congress", "url": "https://www.loc.gov/item/89695318"},
+            {"label": "Geneva agreement", "url": "https://history.state.gov/historicaldocuments/frus1952-54v16/d1035"}
+          ]
+        },
+        {
+          "id": "vietnam-1976", "date": "1976", "year": 1976, "title": "Vietnam reunified",
+          "bounds": [100, 7, 112, 24],
+          "summary": "The annual map shows reunified Vietnam. Select 1975 on the main timeline for the source’s last year showing the two republics.",
+          "sources": [{"label": "Vietnam War maps, Library of Congress", "url": "https://guides.loc.gov/vietnam-war/maps"}]
+        }
+      ]
+    }
+  ]
+}

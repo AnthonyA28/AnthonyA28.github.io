@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[127.3503,40.2334],[127.637,40.2437],[127.8001,40.4103],[127.9432,40.6769],[128.0824,40.8862],[128.2173,41.031],[128.4245,41.0548],[128.6636,41.0216],[129.1987,40.87],[129.3732,40.8074]]},"properties":{"name":"UN line in the northeast, 5 December (selected segment)","layer":"control","tone":"red"}}
+]}

@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[25.347,57.5444],[25.7772,56.8077],[26.9165,55.6886],[27.5087,54.8574],[26.8927,53.4471],[26.7122,51.7984],[25.8758,50.736],[25.8333,49.6175],[25.9847,48.5268],[25.9556,47.698],[25.5971,46.5603],[26.3035,45.9288],[28.1597,45.1742],[28.9803,44.7423],[30.053,45.0401]]},"properties":{"name":"December 1917 armistice line (selected segment)","layer":"control","tone":"red"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[29.0275,57.8237],[28.6982,56.5593],[28.5682,54.8654],[28.8896,53.4719],[29.2641,52.2823],[29.9784,51.4425],[31.2663,50.8943],[33.1464,50.4704],[38.4733,49.4286],[40.7491,48.852],[41.2244,48.5276],[41.0784,48.2056],[41.3492,47.8126],[40.5606,47.4115]]},"properties":{"name":"Eastern limit of Central Powers occupation (West Point reconstruction)","layer":"transfer","tone":"green"}}
+]}
